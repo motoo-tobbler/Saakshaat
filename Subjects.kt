@@ -1,11 +1,11 @@
-private data class Course(
-    val name: String,               // course name
-    val subject: String,            // subject of course
-    val code: String,               // course code (e.g. CSC-202)
-    val teacher: String,            // course teacher
-    val type: Int,                  // 0 = none, 1 = major, 2 = minor, 3 = mc, 4 = sec, 5 = aec, 6 = vac
-    val minAttendancePercent: Int,  // (e.g. 50% per course)
-    val countedBy: Int              // [date of counting that course]
+data class Course(
+    var name: String,               // course name
+    var subject: String,            // subject of course
+    var code: String,               // course code (e.g. CSC-202)
+    var teacher: String,            // course teacher
+    var type: Int,                  // 0 = none, 1 = major, 2 = minor, 3 = mc, 4 = sec, 5 = aec, 6 = vac
+    var minAttendancePercent: Int,  // (e.g. 50% per course)
+    var countedBy: Int              // [date of counting that course]
 )
 
 class Courses {
@@ -31,15 +31,15 @@ class Courses {
                            countedBy: Int? = null) {
         if (i in subs.indices) {
             val x = subs[i]
-
-            subs[i] = x.copy(name = name ?: x.name,
-                            subject: subject ?= x.subject,
-                            code = code ?: x.code,
-                            teacher = teacher ?: x.teacher,
-                            type = type ?: x.type,
-                            minAttendancePercent = minAttendancePercent ?: x.minAttendancePercent,
-                            countedBy = countedBy ?: x.countedBy)
-
+            subs[i] = x.copy(
+                name = name ?: x.name,
+                subject = subject ?: x.subject,
+                code = code ?: x.code,
+                teacher = teacher ?: x.teacher,
+                type = type ?: x.type,
+                minAttendancePercent = minAttendancePercent ?: x.minAttendancePercent,
+                countedBy = countedBy ?: x.countedBy
+            )
         } else
             println("[ERROR]\tCourse with i: $i not found.")
     }

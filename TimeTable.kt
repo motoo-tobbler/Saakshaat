@@ -1,18 +1,19 @@
-class TimeTable {
-    private data class Lecture(
-        val course: Course? = null,
-        val iHour: Int, val iMin: Int,
-        val fHour: Int, val fMin: Int,
-        val practical: Boolean,
-        val batch: Int,
-        val room: String,
-        val teacher: String,
-        val overlap: Boolean,
-        val countsFrom: Int // Has to be date value
-    )
+data class Lecture(
+    val course: Course? = null,
+    val iHour: Int, val iMin: Int,
+    val fHour: Int, val fMin: Int,
+    val practical: Boolean,
+    val batch: Int,
+    val room: String,
+    val teacher: String,
+    val overlap: Boolean,
+    val countsFrom: Int, // Has to be date value
+)
 
-    //day
-    val schedule = mutableMapOf<Int, mutableListOf<Lecture>>
+class TimeTable {
+    //lectures in a week
+    val schedule = mutableMapOf<String, MutableList<Lecture>?>();
+
 
     fun defineLecture(
         course: Course? = null,
@@ -23,10 +24,23 @@ class TimeTable {
         room: String = "Roomless",
         teacher: String = "",
         overlap: Boolean = false,
-        countsFrom: Int // Has to be date value) {
+        countsFrom: Int /* Has to be date value) */) {
     }
 
-    fun addLecture(day: int, index: Int, lec: Lecture) {
-
+    fun addLecture(day: String = "sun" /* 0 -> sunday */, index: Int = 0, lec: Lecture? = null) {
+        if (schedule.isEmpty()) {
+            with(schedule) {
+                put("mon", null)
+                put("tue", null)
+                put("wed", null)
+                put("thu", null)
+                put("fri", null)
+                put("sat", null)
+                put("sun", null)
+            }
+        }
+        if (index in schedule[day]?.indices) {
+            print(schedule[day][index])
+        }
     }
 }
